@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kingsguard Barbershop — Booking Online</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0e0e10;--bg2:#161619;--card:#1b1b1f;--line:#2b2b31;--text:#f1ede6;--mute:#8d8a85;
+  --amber:#e0a84a;--copper:#c4713b;--ok:#5fbf8a;--warn:#e0a84a;--bad:#e5645a;--shadow:0 20px 50px rgba(0,0,0,.45);
+}
+[data-theme=light]{
+  --bg:#f6f2ea;--bg2:#efe9dd;--card:#fffdf8;--line:#e0d8c8;--text:#1c1a17;--mute:#7a746a;
+  --amber:#b97b17;--copper:#a4551f;--shadow:0 20px 40px rgba(90,70,30,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.5;
+  background-image:radial-gradient(900px 500px at 85% -10%,rgba(224,168,74,.12),transparent 60%),radial-gradient(700px 400px at -10% 30%,rgba(196,113,59,.09),transparent 60%);
+  background-attachment:fixed}
+h1,h2,h3,.serif{font-family:Fraunces,serif;font-weight:700;letter-spacing:-.02em}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+/* nav */
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:66px;gap:16px}
+.logo{display:flex;flex-direction:column;line-height:1}
+.logo b{font-family:Fraunces,serif;font-size:19px;letter-spacing:.22em}
+.logo small{font-size:10px;letter-spacing:.35em;color:var(--amber);text-transform:uppercase;margin-top:3px}
+.links{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.links a{padding:8px 14px;border-radius:99px;font-size:14px;color:var(--mute);transition:.2s}
+.links a:hover,.links a.on{color:var(--text);background:var(--bg2)}
+.avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--amber),var(--copper));display:grid;place-items:center;font-weight:700;font-size:12px;color:#1a1208}
+.iconbtn{width:36px;height:36px;border-radius:50%;background:var(--bg2);border:1px solid var(--line);font-size:15px}
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:99px;font-weight:600;font-size:14px;transition:.2s}
+.btn.pri{background:linear-gradient(135deg,var(--amber),var(--copper));color:#1a1208;box-shadow:0 8px 24px rgba(224,168,74,.25)}
+.btn.pri:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(224,168,74,.35)}
+.btn.ghost{background:transparent;border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--amber);color:var(--amber)}
+.btn.sm{padding:7px 14px;font-size:12px}
+.btn.ok{background:rgba(95,191,138,.15);color:var(--ok)}
+.btn.no{background:rgba(229,100,90,.14);color:var(--bad)}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+/* hero */
+.hero{padding:80px 0 50px;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.eyebrow{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--amber);margin-bottom:18px;display:flex;gap:10px;align-items:center}
+.eyebrow:before{content:"";width:34px;height:1px;background:var(--amber)}
+.hero h1{font-size:clamp(42px,7vw,82px);line-height:.98;margin-bottom:22px}
+.hero h1 em{font-style:italic;color:var(--amber);font-weight:500}
+.hero p{color:var(--mute);max-width:480px;margin-bottom:30px;font-size:17px}
+.pill{display:inline-flex;gap:8px;align-items:center;padding:7px 14px;border-radius:99px;border:1px solid var(--line);font-size:12px;color:var(--mute);margin-top:22px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(95,191,138,.2);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(95,191,138,0)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:var(--shadow)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:22px}
+.stat{background:var(--bg2);border-radius:14px;padding:14px;text-align:center}
+.stat b{font-family:Fraunces,serif;font-size:26px;display:block;color:var(--amber)}
+.stat span{font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.12em}
+.label{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.big{font-family:Fraunces,serif;font-size:44px;color:var(--amber)}
+.strip{display:grid;grid-template-columns:repeat(24,1fr);gap:3px;margin:14px 0 6px}
+.strip i{height:30px;border-radius:5px;background:var(--line)}
+.strip i.free{background:var(--amber)}
+.strip i.brk{background:repeating-linear-gradient(45deg,var(--line),var(--line) 3px,transparent 3px,transparent 6px)}
+.strip-l{display:flex;justify-content:space-between;font-size:11px;color:var(--mute)}
+/* sections */
+section{padding:56px 0}
+.sec-h{margin-bottom:30px}
+.sec-h h2{font-size:clamp(30px,4vw,44px);margin-top:6px}
+.sec-h p{color:var(--mute);margin-top:8px;max-width:560px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.svc{position:relative;transition:.25s}
+.svc:hover{transform:translateY(-4px);border-color:var(--amber)}
+.svc .price{font-family:Fraunces,serif;font-size:32px;color:var(--amber);margin:14px 0 2px}
+.svc .dur{color:var(--mute);font-size:13px}
+.svc p{color:var(--mute);font-size:14px}
+.tag{position:absolute;top:18px;right:18px;font-size:10px;letter-spacing:.15em;text-transform:uppercase;padding:4px 10px;border-radius:99px;background:linear-gradient(135deg,var(--amber),var(--copper));color:#1a1208;font-weight:700}
+.steps .card b{font-family:Fraunces,serif;font-size:22px;display:block;margin-bottom:6px}
+.steps .card p{color:var(--mute);font-size:14px}
+.cta{text-align:center;padding:60px 20px;border-radius:28px;background:linear-gradient(135deg,rgba(224,168,74,.14),rgba(196,113,59,.08));border:1px solid var(--line)}
+.cta h2{font-size:clamp(28px,4vw,42px);margin-bottom:10px}
+.cta p{color:var(--mute);margin-bottom:24px}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mute);font-size:13px;margin-top:40px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+/* forms */
+.field{margin-bottom:16px}
+.field label{display:block;font-size:12px;color:var(--mute);margin-bottom:6px;letter-spacing:.08em;text-transform:uppercase}
+input,select{width:100%;padding:13px 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--text);font:inherit;outline:0;transition:.2s}
+input:focus,select:focus{border-color:var(--amber);box-shadow:0 0 0 3px rgba(224,168,74,.15)}
+input[type=date]{color-scheme:dark}[data-theme=light] input[type=date]{color-scheme:light}
+.login{max-width:440px;margin:70px auto}
+.login h1{font-size:38px;margin:6px 0 8px}
+.login .sub{color:var(--mute);margin-bottom:24px}
+.demo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.demo button{padding:14px;border-radius:14px;background:var(--bg2);border:1px dashed var(--line);text-align:left;transition:.2s}
+.demo button:hover{border-color:var(--amber)}
+.demo b{display:block;font-size:14px}.demo small{color:var(--mute);font-size:12px}
+.hr{display:flex;align-items:center;gap:12px;color:var(--mute);font-size:12px;margin:22px 0 0}
+.hr:before,.hr:after{content:"";flex:1;height:1px;background:var(--line)}
+/* booking */
+.book{display:grid;grid-template-columns:1fr 360px;gap:26px;padding:40px 0}
+.step{margin-bottom:22px}
+.step h3{font-size:20px;display:flex;gap:12px;align-items:center;margin-bottom:4px}
+.step h3 span{width:28px;height:28px;border-radius:50%;background:var(--amber);color:#1a1208;font-family:Inter;font-size:13px;display:grid;place-items:center}
+.step>p{color:var(--mute);font-size:13px;margin:0 0 14px 40px}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.opt{padding:16px;border-radius:16px;border:1.5px solid var(--line);background:var(--bg2);text-align:left;transition:.2s}
+.opt:hover{border-color:var(--mute)}
+.opt.sel{border-color:var(--amber);background:rgba(224,168,74,.1)}
+.opt b{display:block;font-size:15px}.opt .p{font-family:Fraunces,serif;color:var(--amber);font-size:20px;margin:6px 0 0}.opt small{color:var(--mute)}
+.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:10px}
+.time{padding:12px 0;border-radius:12px;border:1.5px solid var(--line);background:var(--bg2);font-weight:600;font-size:14px;transition:.2s}
+.time:hover:not(:disabled){border-color:var(--amber)}
+.time.sel{background:linear-gradient(135deg,var(--amber),var(--copper));color:#1a1208;border-color:transparent}
+.time:disabled{opacity:.3;text-decoration:line-through;cursor:not-allowed}
+.empty{padding:26px;border:1px dashed var(--line);border-radius:14px;color:var(--mute);text-align:center;font-size:14px}
+.sum{position:sticky;top:90px;align-self:start}
+.sum h3{font-size:22px;margin-bottom:16px}
+.row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed var(--line);font-size:14px;gap:12px}
+.row span:first-child{color:var(--mute)}.row b{text-align:right}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin:16px 0}
+.total b{font-family:Fraunces,serif;font-size:30px;color:var(--amber)}
+.note{font-size:12px;color:var(--mute);margin-top:14px}
+/* lists */
+.item{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:18px 20px;border:1px solid var(--line);border-radius:18px;background:var(--card);margin-bottom:12px;flex-wrap:wrap}
+.item h4{font-family:Fraunces,serif;font-size:18px}
+.item small{color:var(--mute);display:block;font-size:13px}
+.id{font-size:11px;color:var(--mute);font-family:monospace;margin-left:8px}
+.badge{padding:5px 12px;border-radius:99px;font-size:12px;font-weight:600}
+.b-pending{background:rgba(224,168,74,.15);color:var(--warn)}
+.b-confirmed{background:rgba(95,191,138,.15);color:var(--ok)}
+.b-cancelled{background:rgba(229,100,90,.14);color:var(--bad)}
+.page-h{padding:46px 0 22px}.page-h h1{font-size:clamp(34px,5vw,52px)}.page-h p{color:var(--mute);margin-top:6px}
+/* dashboard */
+.dstats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+.dstats .card{padding:20px}.dstats b{font-family:Fraunces,serif;font-size:34px;display:block;margin-top:6px}
+.dstats .amber b{color:var(--amber)}
+.toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.toolbar input{width:auto}
+.tabs{display:flex;gap:6px;background:var(--bg2);padding:4px;border-radius:99px}
+.tabs button{padding:8px 16px;border-radius:99px;background:transparent;font-size:13px;color:var(--mute)}
+.tabs button.on{background:var(--amber);color:#1a1208;font-weight:600}
+.map{overflow-x:auto;padding-bottom:10px}
+.mapin{min-width:1100px}
+.mrow{display:grid;grid-template-columns:70px 1fr;gap:10px;align-items:center;margin-bottom:8px}
+.mgrid{display:grid;grid-template-columns:repeat(24,1fr);gap:3px}
+.mgrid div{height:40px;border-radius:7px;background:var(--bg2);font-size:11px;display:flex;align-items:center;padding:0 8px;overflow:hidden;white-space:nowrap}
+.mgrid .bk{background:linear-gradient(135deg,rgba(224,168,74,.9),rgba(196,113,59,.9));color:#1a1208;font-weight:600}
+.mgrid .bk.p{background:repeating-linear-gradient(45deg,rgba(224,168,74,.25),rgba(224,168,74,.25) 6px,rgba(224,168,74,.12) 6px,rgba(224,168,74,.12) 12px);color:var(--amber);border:1px solid var(--amber)}
+.mgrid .br{background:repeating-linear-gradient(45deg,var(--line),var(--line) 4px,transparent 4px,transparent 8px);color:var(--mute);justify-content:center}
+.mtimes{display:grid;grid-template-columns:70px 1fr;gap:10px;margin-bottom:6px}
+.mtimes div:last-child{display:grid;grid-template-columns:repeat(24,1fr);gap:3px;font-size:10px;color:var(--mute)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);padding:12px;border-bottom:1px solid var(--line)}
+td{padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+td small{color:var(--mute);display:block}
+.tw{overflow-x:auto}
+.price-edit{display:flex;gap:10px;align-items:center;margin-top:14px}
+.price-edit input{max-width:150px}
+.toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--card);border:1px solid var(--amber);padding:14px 24px;border-radius:99px;box-shadow:var(--shadow);transition:.35s;z-index:99;font-size:14px}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.fade{animation:fade .5s ease}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}}
+@media(max-width:900px){
+  .hero,.book{grid-template-columns:1fr}.grid3,.opts{grid-template-columns:1fr}.dstats{grid-template-columns:repeat(2,1fr)}
+  .sum{position:static}.hero{padding-top:40px}.grid2{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a href="#/" class="logo"><b>KINGSGUARD</b><small>Barbershop</small></a>
+  <div class="links" id="links"></div>
+</div></nav>
+<main id="app"></main>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============ UTIL ============ */
+const pad=n=>String(n).padStart(2,'0');
+const fm=m=>pad(Math.floor(m/60))+':'+pad(m%60);
+const dk=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const rp=n=>'Rp'+Number(n).toLocaleString('id-ID');
+const fd=k=>{const[y,m,d]=k.split('-');return new Date(y,m-1,d).toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'})};
+const addDays=(n)=>{const d=new Date();d.setDate(d.getDate()+n);return dk(d)};
+const uid=()=>Math.random().toString(16).slice(2,10).toUpperCase();
+const OPEN=540,CLOSE=1260,BRK1=720,BRK2=780;
+const TODAY=()=>dk(new Date());
+const nowMin=()=>{const n=new Date();return n.getHours()*60+n.getMinutes()};
+const statusTxt={pending:'Menunggu Konfirmasi',confirmed:'Dikonfirmasi',cancelled:'Dibatalkan'};
+
+/* ============ DATABASE (localStorage) ============ */
+const USERS=[
+  {role:'customer',username:'customer',password:'customer123',name:'Budi Pratama',phone:'081234567890'},
+  {role:'staff',username:'staff',password:'staff123',name:'Admin Kingsguard',phone:''}
+];
+function seed(){
+  const t=TODAY(),n=addDays(1);
+  const S={standar:['Cukur Standar',40000,30],cuci:['Cuci & Cukur',60000,45],premium:['Premium Treatment',85000,60]};
+  const mk=(name,phone,sv,date,start,seat,status)=>({id:uid(),name,phone,sid:sv,sname:S[sv][0],price:S[sv][1],dur:S[sv][2],date,start,seat,status});
+  const B='081234567890';
+  return{
+    services:[
+      {id:'standar',name:'Cukur Standar',desc:'Potong rapi sesuai request, finishing rambut & styling singkat.',price:40000,dur:30},
+      {id:'cuci',name:'Cuci & Cukur',desc:'Rambut dicuci dulu, lanjut potong santai, wash dan blow kembali.',price:60000,dur:45},
+      {id:'premium',name:'Premium Treatment',desc:'Konsultasi gaya, potong premium, creambath + head massage 15 menit.',price:85000,dur:60,best:true}
+    ],
+    bookings:[
+      mk('Raka Wijaya','081200110001','standar',t,540,1,'confirmed'),
+      mk('Andi Saputra','081200110002','cuci',t,570,2,'confirmed'),
+      mk('Fajar Nugroho','081200110003','premium',t,600,1,'confirmed'),
+      mk('Teguh Santoso','081200110004','standar',t,660,2,'confirmed'),
+      mk('Budi Pratama',B,'cuci',t,810,1,'confirmed'),
+      mk('Budi Pratama',B,'standar',t,810,2,'pending'),
+      mk('Hendra Gunawan','081200110005','standar',t,900,1,'pending'),
+      mk('Yoga Prasetyo','081200110006','premium',t,960,2,'confirmed'),
+      mk('Rizky Ramadhan','081200110007','cuci',t,1170,1,'pending'),
+      mk('Budi Pratama',B,'premium',n,780,1,'confirmed'),
+      mk('Budi Pratama',B,'standar',n,600,1,'confirmed'),
+      mk('Budi Pratama',B,'cuci',n,780,2,'cancelled'),
+      mk('Dimas Aryo','081200110008','standar',n,570,2,'pending'),
+      mk('Eko Prabowo','081200110009','cuci',n,900,2,'confirmed')
+    ]
+  };
+}
+let DB=JSON.parse(localStorage.getItem('kg_db')||'null');
+if(!DB){DB=seed();save()}
+function save(){localStorage.setItem('kg_db',JSON.stringify(DB))}
+let ME=JSON.parse(localStorage.getItem('kg_user')||'null');
+const active=b=>b.status!=='cancelled';
+const overlap=(a1,a2,b1,b2)=>a1<b2&&b1<a2;
+
+/* ============ AVAILABILITY ============ */
+function seatFree(date,start,dur,seat){
+  return !DB.bookings.some(b=>active(b)&&b.date===date&&b.seat===seat&&overlap(start,start+dur,b.start,b.start+b.dur));
+}
+function freeSeat(date,start,dur){
+  for(const s of [1,2]) if(seatFree(date,start,dur,s)) return s;
+  return null;
+}
+function slotsFor(date,dur){
+  const out=[];
+  for(let s=OPEN;s+dur<=CLOSE;s+=30){
+    let ok=!overlap(s,s+dur,BRK1,BRK2);
+    if(ok&&date===TODAY()&&s<=nowMin()) ok=false;
+    if(ok&&freeSeat(date,s,dur)===null) ok=false;
+    out.push({start:s,ok});
+  }
+  return out;
+}
+function nextFree(){
+  const t=TODAY();
+  for(let s=OPEN;s+30<=CLOSE;s+=30){
+    if(s<=nowMin()||overlap(s,s+30,BRK1,BRK2))continue;
+    if(freeSeat(t,s,30)!==null)return s;
+  }return null;
+}
+function freeCountToday(){
+  let c=0;for(let s=OPEN;s+30<=CLOSE;s+=30){
+    if(s<=nowMin()||overlap(s,s+30,BRK1,BRK2))continue;
+    if(freeSeat(TODAY(),s,30)!==null)c++;
+  }return c;
+}
+
+/* ============ ROUTER ============ */
+const app=document.getElementById('app');
+function route(){return(location.hash.replace('#','')||'/')}
+function go(p){location.hash=p}
+window.addEventListener('hashchange',render);
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2600)}
+function toggleTheme(){const h=document.documentElement;const n=h.dataset.theme==='dark'?'light':'dark';h.dataset.theme=n;localStorage.setItem('kg_theme',n);renderNav()}
+document.documentElement.dataset.theme=localStorage.getItem('kg_theme')||'dark';
+
+function renderNav(){
+  const r=route();const a=p=>r===p?'on':'';
+  let h=`<a class="${a('/')}" href="#/">Beranda</a>`;
+  if(ME?.role==='customer')h+=`<a class="${a('/booking')}" href="#/booking">Booking</a><a class="${a('/my')}" href="#/my">Pesanan Saya</a>`;
+  if(ME?.role==='staff')h+=`<a class="${a('/dashboard')}" href="#/dashboard">Dashboard</a>`;
+  h+=`<button class="iconbtn" onclick="toggleTheme()" title="Ganti tema">${document.documentElement.dataset.theme==='dark'?'☀':'☾'}</button>`;
+  if(ME){
+    const ini=ME.name.split(' ').map(x=>x[0]).join('').slice(0,2).toUpperCase();
+    h+=`<span class="avatar" title="${ME.name}">${ini}</span><button class="btn ghost sm" onclick="logout()">Keluar</button>`;
+  }else h+=`<a class="btn pri sm" href="#/login">Masuk</a>`;
+  document.getElementById('links').innerHTML=h;
+}
+
+function render(){
+  let r=route();
+  if((r==='/booking'||r==='/my')&&ME?.role!=='customer'){ if(ME?.role==='staff')return go('/dashboard'); return go('/login')}
+  if(r==='/dashboard'&&ME?.role!=='staff')return go('/login');
+  if(r==='/login'&&ME)return go(ME.role==='staff'?'/dashboard':'/booking');
+  renderNav();
+  const pages={'/':pHome,'/login':pLogin,'/booking':pBooking,'/my':pMy,'/dashboard':pDash};
+  (pages[r]||pHome)();
+  window.scrollTo(0,0);
+}
+
+/* ============ AUTH ============ */
+function doLogin(u,p){
+  const f=USERS.find(x=>x.username===u&&x.password===p);
+  if(!f)return toast('Username atau password salah');
+  ME=f;localStorage.setItem('kg_user',JSON.stringify(f));
+  toast('Selamat datang, '+f.name);go(f.role==='staff'?'/dashboard':'/booking');
+}
+function logout(){ME=null;localStorage.removeItem('kg_user');go('/');render()}
+
+/* ============ HOME ============ */
+function pHome(){
+  const nf=nextFree(),t=TODAY();
+  let strip='';
+  for(let s=OPEN;s<CLOSE;s+=30){
+    const brk=overlap(s,s+30,BRK1,BRK2);
+    const free=!brk&&s>nowMin()&&freeSeat(t,s,30)!==null;
+    strip+=`<i class="${brk?'brk':free?'free':''}" title="${fm(s)}"></i>`;
+  }
+  const cta=ME?.role==='customer'?'#/booking':'#/login';
+  app.innerHTML=`<div class="wrap fade">
+  <div class="hero">
+    <div>
+      <div class="eyebrow">Barbershop & Men's Grooming</div>
+      <h1>Potong Rapi,<br><em>Tanpa Nunggu.</em></h1>
+      <p>Booking online untuk 2 kursi barber kami. Pilih layanan, tanggal, dan jam yang tersedia — tanpa DP, bayar di tempat setelah selesai.</p>
+      <a class="btn pri" href="${cta}">Booking Sekarang →</a>
+      <a class="btn ghost" href="#layanan" onclick="document.getElementById('layanan').scrollIntoView();return false">Lihat Layanan</a><br>
+      <div class="pill"><span class="dot"></span>Tanpa DP — bayar di tempat setelah selesai</div>
+    </div>
+    <div class="card">
+      <div class="stats">
+        <div class="stat"><b>2</b><span>Kursi Aktif</span></div>
+        <div class="stat"><b>09-21</b><span>Jam Buka</span></div>
+        <div class="stat"><b>12-13</b><span>Istirahat</span></div>
+        <div class="stat"><b>Nol</b><span>DP</span></div>
+      </div>
+      <div class="label">Jadwal Hari Ini · <span style="color:var(--ok)">● Live</span></div>
+      <div style="margin:6px 0 2px;font-size:14px">${fd(t)}</div>
+      <div style="display:flex;gap:30px;margin-top:14px">
+        <div><div class="big">${freeCountToday()}</div><div class="label">slot 30 menit tersedia</div></div>
+        <div><div class="big">${nf!==null?fm(nf):'—'}</div><div class="label">Slot kosong berikutnya</div></div>
+      </div>
+      <div class="strip">${strip}</div>
+      <div class="strip-l"><span>09:00</span><span>12:00</span><span>15:00</span><span>18:00</span><span>21:00</span></div>
+      <div class="note">Strip amber = jam kosong (durasi 30 menit, mulai Cukur Standar).</div>
+    </div>
+  </div>
+
+  <section id="layanan">
+    <div class="sec-h"><div class="eyebrow">Layanan</div><h2>Tiga Pilihan Cukur</h2>
+    <p>Semua harga terkunci saat kamu booking — perubahan harga berikutnya tidak mempengaruhi booking yang sudah dibuat.</p></div>
+    <div class="grid3">${DB.services.map(s=>`<div class="card svc">${s.best?'<span class="tag">Terbaik</span>':''}
+      <h3>${s.name}</h3><div class="price">${rp(s.price)}</div><div class="dur">${s.dur} menit</div>
+      <p style="margin-top:12px">${s.desc}</p></div>`).join('')}</div>
+  </section>
+
+  <section>
+    <div class="sec-h"><div class="eyebrow">Kapasitas</div><h2>Dua Kursi, Nol Antrean</h2>
+    <p>Slot 1 dan Slot 2 melayani bersamaan — dua customer bisa booking jam yang sama dan sistem otomatis mengalokasikan kursi yang kosong.</p></div>
+    <div class="grid2">
+      <div class="card"><span class="label">Slot 1</span><h3 style="margin:8px 0">Kursi 1 — Slot 1</h3><p style="color:var(--mute)">Kursi utama untuk potong cepat dan presisi. Favorit untuk layanan Cukur Standar 30 menit.</p></div>
+      <div class="card"><span class="label">Slot 2</span><h3 style="margin:8px 0">Kursi 2 — Slot 2</h3><p style="color:var(--mute)">Kursi kedua dengan alur layanan lengkap: cuci, potong, hingga Premium Treatment satu jam.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-h"><div class="eyebrow">Jam Operasional</div><h2>Buka 09:00 – 21:00, Istirahat 12:00 – 13:00</h2>
+    <p>Jam istirahat tidak bisa dipesan. Slot terakhir menyesuaikan durasi layanan supaya selesai sebelum tutup.</p></div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px">${Array.from({length:24},(_,i)=>{const s=OPEN+i*30;const b=overlap(s,s+30,BRK1,BRK2);return`<span class="pill" style="margin:0;${b?'opacity:.35;text-decoration:line-through':''}">${fm(s)}</span>`}).join('')}</div>
+  </section>
+
+  <section class="steps">
+    <div class="sec-h"><div class="eyebrow">Cara Booking</div><h2>Tiga Langkah, Selesai</h2></div>
+    <div class="grid3">
+      <div class="card"><b>1. Masuk</b><p>Login dengan akun customer demo — atau pakai tombol masuk cepat di halaman login.</p></div>
+      <div class="card"><b>2. Pilih Layanan & Jam</b><p>Lihat jam yang kosong untuk 2 kursi, pilih tanggal, dan kunci slot 30 menit pilihanmu.</p></div>
+      <div class="card"><b>3. Datang & Bayar di Tempat</b><p>Tanpa DP. Staff mengonfirmasi booking, kamu tinggal datang dan bayar setelah selesai.</p></div>
+    </div>
+  </section>
+
+  <div class="cta"><h2>Siap tampil rapi hari ini?</h2><p>Amankan kursimu sekarang — gratis, tanpa DP.</p><a class="btn pri" href="${cta}">Booking Sekarang →</a></div>
+  </div>
+  <footer><div class="wrap"><span><b class="serif" style="letter-spacing:.2em">KINGSGUARD</b> · Buka setiap hari 09:00-21:00 · Istirahat 12:00-13:00</span><span>© 2026 Kingsguard Barbershop · <a href="#/login" style="color:var(--amber)">Login Staff</a></span></div></footer>`;
+}
+
+/* ============ LOGIN ============ */
+function pLogin(){
+  app.innerHTML=`<div class="wrap fade"><div class="login card">
+    <div class="eyebrow">Selamat Datang</div>
+    <h1>Gaya Rapi,<br>Jadwal Pasti.</h1>
+    <p class="sub">Masuk untuk melihat jam kosong dan membuat booking. Harga layanan bisa dilihat tanpa login.</p>
+    <form onsubmit="event.preventDefault();doLogin(u.value.trim(),p.value)">
+      <div class="field"><label>Username</label><input id="u" placeholder="customer / staff" required></div>
+      <div class="field"><label>Password</label><input id="p" type="password" placeholder="••••••••" required></div>
+      <button class="btn pri" style="width:100%;justify-content:center">Masuk</button>
+    </form>
+    <div class="hr">Akun Demo — satu klik</div>
+    <div class="demo">
+      <button onclick="doLogin('customer','customer123')"><b>Customer</b><small>Budi Pratama<br>customer / customer123</small></button>
+      <button onclick="doLogin('staff','staff123')"><b>Staff</b><small>Admin Kingsguard<br>staff / staff123</small></button>
+    </div>
+    <p class="note" style="text-align:center"><a href="#/" style="color:var(--amber)">← Beranda</a></p>
+  </div></div>`;
+}
+
+/* ============ BOOKING (customer) ============ */
+let BK={sid:null,date:TODAY(),time:null,name:'',phone:''};
+function pBooking(){
+  if(!BK.name)BK.name=ME.name;if(!BK.phone)BK.phone=ME.phone;
+  const sv=DB.services.find(s=>s.id===BK.sid);
+  let slots=sv?slotsFor(BK.date,sv.dur):[];
+  if(BK.time&&!slots.find(s=>s.start===BK.time&&s.ok))BK.time=null;
+  const anyOk=slots.some(s=>s.ok);
+  app.innerHTML=`<div class="wrap fade"><div class="page-h"><div class="eyebrow">Booking</div><h1>Amankan Kursimu</h1>
+  <p>Halo, ${ME.name} — pilih layanan, tanggal, lalu kunci jam yang masih kosong. Tanpa DP.</p></div>
+  <div class="book"><div>
+    <div class="step"><h3><span>1</span>Pilih Layanan</h3><p>Harga dan durasi ditentukan di sini.</p>
+      <div class="opts">${DB.services.map(s=>`<button class="opt ${BK.sid===s.id?'sel':''}" onclick="BK.sid='${s.id}';pBooking()"><b>${s.name}</b><div class="p">${rp(s.price)}</div><small>${s.dur} menit</small></button>`).join('')}</div></div>
+    <div class="step"><h3><span>2</span>Pilih Tanggal</h3><p>Booking bisa untuk hari ini hingga 30 hari ke depan.</p>
+      <input type="date" value="${BK.date}" min="${TODAY()}" max="${addDays(30)}" onchange="BK.date=this.value||TODAY();BK.time=null;pBooking()" style="max-width:260px">
+      <p style="margin:8px 0 0">${fd(BK.date)}</p></div>
+    <div class="step"><h3><span>3</span>Pilih Jam</h3><p>${sv?`Durasi ${sv.dur} menit · istirahat 12:00-13:00 tidak bisa dipesan.`:'Pilih layanan dulu untuk melihat durasi.'}</p>
+      ${!sv?`<div class="empty">Pilih layanan dan tanggal dulu, lalu jam kosong muncul di sini.</div>`
+        :!anyOk?`<div class="empty">Semua slot penuh untuk tanggal ini. Coba tanggal lain.</div>`
+        :`<div class="times">${slots.map(s=>`<button class="time ${BK.time===s.start?'sel':''}" ${s.ok?'':'disabled'} onclick="BK.time=${s.start};pBooking()">${fm(s.start)}</button>`).join('')}</div>`}
+    </div>
+    <div class="step"><h3><span>4</span>Data Kamu</h3><p>Nama dan nomor telepon untuk konfirmasi.</p>
+      <div class="grid2"><div class="field"><label>Nama</label><input value="${BK.name}" oninput="BK.name=this.value"></div>
+      <div class="field"><label>No. Telepon</label><input value="${BK.phone}" oninput="BK.phone=this.value" inputmode="tel"></div></div></div>
+  </div>
+  <div class="card sum"><h3>Ringkasan Booking</h3>
+    <div class="row"><span>Layanan</span><b>${sv?sv.name:'-'}</b></div>
+    <div class="row"><span>Tanggal</span><b>${fd(BK.date)}</b></div>
+    <div class="row"><span>Jam</span><b>${BK.time!==null&&sv?fm(BK.time)+' – '+fm(BK.time+sv.dur):'-'}</b></div>
+    <div class="row"><span>Kursi</span><b>Alokasi otomatis · Slot 1 / Slot 2</b></div>
+    <div class="total"><span class="label">Total</span><b>${sv?rp(sv.price):'Rp0'}</b></div>
+    <button class="btn pri" style="width:100%;justify-content:center" ${sv&&BK.time!==null?'':'disabled'} onclick="submitBooking()">Kunci Slot Ini</button>
+    <p class="note">Booking tanpa DP — pembayaran di tempat setelah layanan selesai. Staff akan mengonfirmasi atau membatalkan bookingmu.</p>
+  </div></div></div>`;
+}
+function submitBooking(){
+  const sv=DB.services.find(s=>s.id===BK.sid);
+  if(!sv||BK.time===null)return;
+  if(!BK.name.trim()||BK.phone.trim().length<8)return toast('Isi nama dan nomor telepon yang valid');
+  const seat=freeSeat(BK.date,BK.time,sv.dur);
+  if(seat===null){toast('Maaf, slot baru saja terisi. Pilih jam lain.');BK.time=null;return pBooking()}
+  DB.bookings.push({id:uid(),name:BK.name.trim(),phone:BK.phone.trim(),sid:sv.id,sname:sv.name,price:sv.price,dur:sv.dur,date:BK.date,start:BK.time,seat,status:'pending'});
+  save();BK.sid=null;BK.time=null;toast('Booking berhasil! Kursi '+seat+' dikunci.');go('/my');
+}
+
+/* ============ MY BOOKINGS ============ */
+function pMy(){
+  const mine=DB.bookings.filter(b=>b.phone===ME.phone).sort((a,b)=>(a.date+pad(a.start/30|0)).localeCompare(b.date+pad(b.start/30|0)));
+  const up=mine.filter(b=>active(b)&&b.date>=TODAY()),hist=mine.filter(b=>!up.includes(b));
+  const it=b=>`<div class="item"><div><h4>${b.sname}<span class="id">${b.id}</span></h4>
+    <small>${fd(b.date)} · ${fm(b.start)}-${fm(b.start+b.dur)} · Kursi ${b.seat}</small></div>
+    <div style="display:flex;gap:12px;align-items:center"><b class="serif" style="color:var(--amber)">${rp(b.price)}</b>
+    <span class="badge b-${b.status}">${statusTxt[b.status]}</span>
+    ${active(b)&&b.date>=TODAY()?`<button class="btn no sm" onclick="cancelMine('${b.id}')">Batalkan</button>`:''}</div></div>`;
+  app.innerHTML=`<div class="wrap fade"><div class="page-h"><div class="eyebrow">${ME.name}</div><h1>Pesanan Saya</h1><p>Semua booking dengan nomor telepon akunmu muncul di sini.</p></div>
+  <h3 style="margin:10px 0 14px">Akan Datang</h3>${up.map(it).join('')||'<div class="empty">Belum ada booking. <a href="#/booking" style="color:var(--amber)">Buat sekarang →</a></div>'}
+  <h3 style="margin:30px 0 14px">Riwayat & Dibatalkan</h3>${hist.map(it).join('')||'<div class="empty">Belum ada riwayat.</div>'}</div>`;
+}
+function cancelMine(id){if(!confirm('Batalkan booking ini?'))return;DB.bookings.find(b=>b.id===id).status='cancelled';save();toast('Booking dibatalkan');pMy()}
+
+/* ============ DASHBOARD (staff) ============ */
+let D={date:TODAY(),filter:'all'};
+function setStatus(id,st){DB.bookings.find(b=>b.id===id).status=st;save();toast(st==='confirmed'?'Booking dikonfirmasi':'Booking dibatalkan');pDash()}
+function savePrice(id){
+  const v=parseInt(document.getElementById('pr_'+id).value);
+  if(!v||v<0)return toast('Harga tidak valid');
+  DB.services.find(s=>s.id===id).price=v;save();toast('Harga diperbarui — berlaku untuk booking baru');pDash();
+}
+function pDash(){
+  const all=DB.bookings.filter(b=>b.date===D.date).sort((a,b)=>a.start-b.start||a.seat-b.seat);
+  const act=all.filter(active);
+  const pend=act.filter(b=>b.status==='pending').length,conf=act.filter(b=>b.status==='confirmed').length;
+  const rev=act.reduce((s,b)=>s+b.price,0);
+  const list=all.filter(b=>D.filter==='all'||(D.filter==='pending'&&b.status==='pending')||(D.filter==='confirmed'&&b.status==='confirmed')||(D.filter==='cancelled'&&b.status==='cancelled'));
+  const tl='<div></div><div>'+Array.from({length:24},(_,i)=>`<span>${i%2===0?fm(OPEN+i*30):''}</span>`).join('')+'</div>';
+  const seatRow=seat=>{
+    let h='';
+    for(let i=0;i<24;i++){
+      const s=OPEN+i*30;
+      if(s===BRK1){h+=`<div class="br" style="grid-column:span 2">Istirahat</div>`;i++;continue}
+      const b=act.find(x=>x.seat===seat&&x.start===s);
+      if(b){const n=b.dur/30;h+=`<div class="bk ${b.status==='pending'?'p':''}" style="grid-column:span ${n}" title="${b.name} · ${b.sname}">${b.name.split(' ')[0]}</div>`;i+=n-1;continue}
+      h+='<div></div>';
+    }
+    return`<div class="mrow"><b class="serif">Kursi ${seat}</b><div class="mgrid">${h}</div></div>`;
+  };
+  app.innerHTML=`<div class="wrap fade"><div class="page-h"><div class="eyebrow">Sistem Informasi</div><h1>Dashboard Staff</h1><p>${fd(D.date)}</p></div>
+  <div class="toolbar"><input type="date" value="${D.date}" onchange="D.date=this.value||TODAY();pDash()"><button class="btn ghost sm" onclick="D.date=TODAY();pDash()">Hari Ini</button></div>
+  <div class="dstats">
+    <div class="card"><span class="label">Booking Tanggal Ini</span><b>${act.length}</b></div>
+    <div class="card"><span class="label">Menunggu Konfirmasi</span><b style="color:var(--warn)">${pend}</b></div>
+    <div class="card"><span class="label">Terkonfirmasi</span><b style="color:var(--ok)">${conf}</b></div>
+    <div class="card amber"><span class="label">Estimasi Pendapatan</span><b>${rp(rev)}</b></div>
+  </div>
+  <div class="card" style="margin-bottom:24px"><h3>Peta Kursi Langsung</h3>
+    <p style="color:var(--mute);font-size:13px;margin:4px 0 18px">Slot 1 & Slot 2 per 30 menit. Blok solid = terkonfirmasi, blok bergaris = menunggu.</p>
+    <div class="map"><div class="mapin"><div class="mtimes">${tl}</div>${seatRow(1)}${seatRow(2)}</div></div></div>
+  <div class="card" style="margin-bottom:24px"><h3>Daftar Booking</h3>
+    <p style="color:var(--mute);font-size:13px;margin:4px 0 16px">Konfirmasi booking yang sudah dicek, batalkan yang tidak jadi.</p>
+    <div class="tabs" style="display:inline-flex;margin-bottom:16px">${[['all','Semua'],['pending','Menunggu'],['confirmed','Terkonfirmasi'],['cancelled','Dibatalkan']].map(([k,l])=>`<button class="${D.filter===k?'on':''}" onclick="D.filter='${k}';pDash()">${l}</button>`).join('')}</div>
+    <div class="tw"><table><thead><tr><th>Jam</th><th>Kursi</th><th>Pelanggan</th><th>Layanan</th><th>Harga</th><th>Status</th><th>Aksi</th></tr></thead><tbody>
+    ${list.map(b=>`<tr><td><b>${fm(b.start)}</b><small>${b.dur} mnt</small></td><td>Kursi ${b.seat}</td>
+      <td>${b.name}<small>${b.phone}</small></td><td>${b.sname}</td><td>${rp(b.price)}</td>
+      <td><span class="badge b-${b.status}">${statusTxt[b.status]}</span></td>
+      <td style="white-space:nowrap">${b.status==='pending'?`<button class="btn ok sm" onclick="setStatus('${b.id}','confirmed')">Konfirmasi</button> `:''}${b.status!=='cancelled'?`<button class="btn no sm" onclick="setStatus('${b.id}','cancelled')">Batal</button>`:'—'}</td></tr>`).join('')
+      ||'<tr><td colspan="7"><div class="empty">Tidak ada booking.</div></td></tr>'}
+    </tbody></table></div></div>
+  <div class="card"><h3>Kategori & Harga</h3><p style="color:var(--mute);font-size:13px;margin:4px 0 16px">Ubah harga kategori cukuran — langsung berlaku untuk booking baru.</p>
+    <div class="grid3">${DB.services.map(s=>`<div style="padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--bg2)">
+      <b class="serif" style="font-size:18px">${s.name}</b><div style="color:var(--mute);font-size:13px">${s.dur} menit</div>
+      <div class="price-edit"><input id="pr_${s.id}" type="number" step="1000" value="${s.price}"><button class="btn pri sm" onclick="savePrice('${s.id}')">Simpan</button></div></div>`).join('')}</div></div>
+  <p class="note" style="text-align:center;margin-top:24px"><a href="#/dashboard" onclick="if(confirm('Reset semua data ke data dummy awal?')){DB=seed();save();pDash()}return false" style="color:var(--mute)">Reset data dummy</a></p>
+  </div>`;
+}
+
+/* ============ INIT ============ */
+render();
+</script>
+</body>
+</html>
