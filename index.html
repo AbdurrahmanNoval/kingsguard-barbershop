@@ -96,12 +96,6 @@ input[type=date]{color-scheme:dark}[data-theme=light] input[type=date]{color-sch
 .login{max-width:440px;margin:70px auto}
 .login h1{font-size:38px;margin:6px 0 8px}
 .login .sub{color:var(--mute);margin-bottom:24px}
-.demo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
-.demo button{padding:14px;border-radius:14px;background:var(--bg2);border:1px dashed var(--line);text-align:left;transition:.2s}
-.demo button:hover{border-color:var(--amber)}
-.demo b{display:block;font-size:14px}.demo small{color:var(--mute);font-size:12px}
-.hr{display:flex;align-items:center;gap:12px;color:var(--mute);font-size:12px;margin:22px 0 0}
-.hr:before,.hr:after{content:"";flex:1;height:1px;background:var(--line)}
 /* booking */
 .book{display:grid;grid-template-columns:1fr 360px;gap:26px;padding:40px 0}
 .step{margin-bottom:22px}
@@ -196,8 +190,8 @@ const statusTxt={pending:'Menunggu Konfirmasi',confirmed:'Dikonfirmasi',cancelle
 
 /* ============ DATABASE (localStorage) ============ */
 const USERS=[
-  {role:'customer',username:'customer',password:'customer123',name:'Budi Pratama',phone:'081234567890'},
-  {role:'staff',username:'staff',password:'staff123',name:'Admin Kingsguard',phone:''}
+  {role:'customer',email:'customer17@gmail.com',password:'customer123',name:'Budi Pratama',phone:'081234567890'},
+  {role:'staff',email:'staff17@gmail.com',password:'staff123',name:'Admin Kingsguard',phone:''}
 ];
 function seed(){
   const t=TODAY(),n=addDays(1);
@@ -301,9 +295,9 @@ function render(){
 }
 
 /* ============ AUTH ============ */
-function doLogin(u,p){
-  const f=USERS.find(x=>x.username===u&&x.password===p);
-  if(!f)return toast('Username atau password salah');
+function doLogin(e,p){
+  const f=USERS.find(x=>x.email.toLowerCase()===e.toLowerCase()&&x.password===p);
+  if(!f)return toast('Email atau password salah');
   ME=f;localStorage.setItem('kg_user',JSON.stringify(f));
   toast('Selamat datang, '+f.name);go(f.role==='staff'?'/dashboard':'/booking');
 }
@@ -374,7 +368,7 @@ function pHome(){
   <section class="steps">
     <div class="sec-h"><div class="eyebrow">Cara Booking</div><h2>Tiga Langkah, Selesai</h2></div>
     <div class="grid3">
-      <div class="card"><b>1. Masuk</b><p>Login dengan akun customer demo — atau pakai tombol masuk cepat di halaman login.</p></div>
+      <div class="card"><b>1. Masuk</b><p>Login menggunakan email dan password akun terdaftar untuk mengakses sistem booking.</p></div>
       <div class="card"><b>2. Pilih Layanan & Jam</b><p>Lihat jam yang kosong untuk 2 kursi, pilih tanggal, dan kunci slot 30 menit pilihanmu.</p></div>
       <div class="card"><b>3. Datang & Bayar di Tempat</b><p>Tanpa DP. Staff mengonfirmasi booking, kamu tinggal datang dan bayar setelah selesai.</p></div>
     </div>
@@ -391,17 +385,12 @@ function pLogin(){
     <div class="eyebrow">Selamat Datang</div>
     <h1>Gaya Rapi,<br>Jadwal Pasti.</h1>
     <p class="sub">Masuk untuk melihat jam kosong dan membuat booking. Harga layanan bisa dilihat tanpa login.</p>
-    <form onsubmit="event.preventDefault();doLogin(u.value.trim(),p.value)">
-      <div class="field"><label>Username</label><input id="u" placeholder="customer / staff" required></div>
+    <form onsubmit="event.preventDefault();doLogin(e.value.trim(),p.value)">
+      <div class="field"><label>Email</label><input id="e" type="email" placeholder="nama@gmail.com" required></div>
       <div class="field"><label>Password</label><input id="p" type="password" placeholder="••••••••" required></div>
       <button class="btn pri" style="width:100%;justify-content:center">Masuk</button>
     </form>
-    <div class="hr">Akun Demo — satu klik</div>
-    <div class="demo">
-      <button onclick="doLogin('customer','customer123')"><b>Customer</b><small>Budi Pratama<br>customer / customer123</small></button>
-      <button onclick="doLogin('staff','staff123')"><b>Staff</b><small>Admin Kingsguard<br>staff / staff123</small></button>
-    </div>
-    <p class="note" style="text-align:center"><a href="#/" style="color:var(--amber)">← Beranda</a></p>
+    <p class="note" style="text-align:center;margin-top:20px"><a href="#/" style="color:var(--amber)">← Beranda</a></p>
   </div></div>`;
 }
 
